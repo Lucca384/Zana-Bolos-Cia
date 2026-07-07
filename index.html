@@ -1,0 +1,2317 @@
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Zana Bolos e Cia: bolos caseiros, tortas e pães artesanais feitos com carinho em Indaiatuba. Encomendas pelo WhatsApp."
+    />
+    <meta name="theme-color" content="#8c1d49" />
+    <meta property="og:title" content="Zana Bolos e Cia | Confeitaria artesanal em Indaiatuba" />
+    <meta
+      property="og:description"
+      content="Bolos caseiros, tortas e pães artesanais com ingredientes de primeira linha, atendimento ágil e sabores irresistíveis."
+    />
+    <meta property="og:type" content="website" />
+    <title>Zana Bolos e Cia | Confeitaria artesanal em Indaiatuba</title>
+
+    <style>
+      :root {
+        color-scheme: light;
+        --berry-950: #351020;
+        --berry-900: #4d1430;
+        --berry-800: #6d1840;
+        --berry-700: #8c1d49;
+        --berry-600: #b72b5d;
+        --berry-500: #d94373;
+        --rose-100: #fff1f5;
+        --rose-200: #ffdbe6;
+        --pistachio-700: #4d6f48;
+        --pistachio-500: #88ad65;
+        --pistachio-200: #e4f0d5;
+        --gold-600: #b98527;
+        --gold-400: #e6c16f;
+        --gold-100: #fff4d8;
+        --cream-50: #fffdf8;
+        --cream-100: #fff8ec;
+        --cream-200: #f7ebd8;
+        --ink-950: #20161b;
+        --ink-800: #35272d;
+        --ink-700: #493a40;
+        --muted: #77676d;
+        --line: rgba(77, 20, 48, 0.12);
+        --white: #ffffff;
+        --shadow-soft: 0 18px 60px rgba(77, 20, 48, 0.12);
+        --shadow-card: 0 20px 45px rgba(53, 16, 32, 0.12);
+        --shadow-strong: 0 24px 80px rgba(53, 16, 32, 0.22);
+        --radius-xl: 34px;
+        --radius-lg: 26px;
+        --radius-md: 18px;
+        --radius-sm: 12px;
+        --container: 1160px;
+        --header-height: 76px;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(circle at 8% 3%, rgba(217, 67, 115, 0.12), transparent 32rem),
+          radial-gradient(circle at 92% 12%, rgba(136, 173, 101, 0.17), transparent 30rem),
+          radial-gradient(circle at 50% 100%, rgba(230, 193, 111, 0.16), transparent 42rem),
+          linear-gradient(180deg, var(--cream-50), #fff9f1 42%, #fffdf8 100%);
+        color: var(--ink-950);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      body.menu-open {
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(77, 20, 48, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(77, 20, 48, 0.035) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 70%);
+      }
+
+      ::selection {
+        background: var(--berry-600);
+        color: var(--white);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      svg {
+        display: block;
+      }
+
+      .icon {
+        width: 1em;
+        height: 1em;
+        flex: 0 0 auto;
+      }
+
+      .section-shell {
+        width: min(var(--container), calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .section-padding {
+        padding-block: clamp(72px, 9vw, 124px);
+      }
+
+      section {
+        scroll-margin-top: 110px;
+      }
+
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+        transition:
+          opacity 760ms var(--ease),
+          transform 760ms var(--ease),
+          filter 760ms var(--ease);
+        transition-delay: var(--delay, 0ms);
+        filter: blur(4px);
+      }
+
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        margin-bottom: 14px;
+        border: 1px solid rgba(140, 29, 73, 0.14);
+        border-radius: 999px;
+        padding: 7px 12px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--berry-700);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        box-shadow: 0 10px 30px rgba(77, 20, 48, 0.06);
+      }
+
+      .eyebrow--light {
+        border-color: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff7df;
+      }
+
+      .section-heading {
+        max-width: 780px;
+        margin-inline: auto;
+        margin-bottom: clamp(34px, 5vw, 58px);
+        text-align: center;
+      }
+
+      .section-heading h2,
+      .about-copy h2,
+      .ordering-copy h2,
+      .location-info h2,
+      .final-cta h2 {
+        margin: 0;
+        color: var(--berry-950);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 4.2vw, 3.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+      }
+
+      .section-heading p,
+      .about-copy p,
+      .ordering-copy p,
+      .location-info p,
+      .final-cta p {
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.3vw, 1.08rem);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 16px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        width: min(var(--container), calc(100% - 28px));
+        min-height: var(--header-height);
+        margin: 16px auto 0;
+        border: 1px solid rgba(255, 255, 255, 0.62);
+        border-radius: 999px;
+        padding: 10px 12px 10px 16px;
+        background: rgba(255, 253, 248, 0.82);
+        box-shadow: 0 18px 52px rgba(53, 16, 32, 0.11);
+        backdrop-filter: blur(22px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .brand-mark {
+        display: grid;
+        flex: 0 0 auto;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.9), transparent 20%),
+          linear-gradient(135deg, var(--berry-700), var(--berry-500) 55%, #eb8eaa);
+        color: var(--white);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+        box-shadow: 0 12px 26px rgba(140, 29, 73, 0.26);
+      }
+
+      .brand-copy {
+        display: grid;
+        line-height: 1.1;
+        min-width: 0;
+      }
+
+      .brand-copy strong {
+        color: var(--berry-950);
+        font-size: 1rem;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+
+      .brand-copy small {
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .nav > a:not(.btn) {
+        position: relative;
+        border-radius: 999px;
+        padding: 10px 13px;
+        color: var(--ink-700);
+        font-size: 0.92rem;
+        font-weight: 800;
+        transition:
+          color 220ms ease,
+          background 220ms ease,
+          transform 220ms ease;
+      }
+
+      .nav > a:not(.btn)::after {
+        content: "";
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 7px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--berry-600);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 220ms ease;
+      }
+
+      .nav > a:not(.btn):hover {
+        background: rgba(140, 29, 73, 0.07);
+        color: var(--berry-700);
+        transform: translateY(-1px);
+      }
+
+      .nav > a:not(.btn):hover::after {
+        transform: scaleX(1);
+      }
+
+      .nav-cta {
+        margin-left: 8px;
+        padding-inline: 16px;
+      }
+
+      .menu-toggle {
+        display: none;
+        border: 0;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        background: var(--berry-950);
+        color: var(--white);
+        cursor: pointer;
+        box-shadow: 0 14px 30px rgba(53, 16, 32, 0.2);
+      }
+
+      .menu-toggle .icon-x {
+        display: none;
+      }
+
+      .menu-toggle.is-open .icon-menu {
+        display: none;
+      }
+
+      .menu-toggle.is-open .icon-x {
+        display: block;
+      }
+
+      .btn {
+        position: relative;
+        isolation: isolate;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        padding: 13px 19px;
+        font-size: 0.95rem;
+        font-weight: 900;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        transition:
+          transform 220ms var(--ease),
+          box-shadow 220ms var(--ease),
+          background 220ms ease,
+          border-color 220ms ease,
+          color 220ms ease;
+      }
+
+      .btn span {
+        display: inline-block;
+        min-width: 0;
+        white-space: nowrap;
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.34) 45%, transparent 70%);
+        transform: translateX(-120%);
+        transition: transform 540ms ease;
+      }
+
+      .btn:hover::before {
+        transform: translateX(120%);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:focus-visible,
+      .menu-toggle:focus-visible,
+      .nav a:focus-visible,
+      .floating-whatsapp:focus-visible {
+        outline: 3px solid rgba(217, 67, 115, 0.35);
+        outline-offset: 3px;
+      }
+
+      .btn--primary {
+        background: linear-gradient(135deg, var(--berry-800), var(--berry-600));
+        color: var(--white);
+        box-shadow: 0 16px 30px rgba(140, 29, 73, 0.24);
+      }
+
+      .btn--primary:hover {
+        box-shadow: 0 22px 42px rgba(140, 29, 73, 0.3);
+      }
+
+      .btn--secondary {
+        border-color: rgba(140, 29, 73, 0.16);
+        background: rgba(255, 255, 255, 0.76);
+        color: var(--berry-800);
+        box-shadow: 0 12px 24px rgba(53, 16, 32, 0.08);
+      }
+
+      .btn--secondary:hover {
+        border-color: rgba(140, 29, 73, 0.3);
+        background: var(--white);
+        box-shadow: 0 18px 34px rgba(53, 16, 32, 0.12);
+      }
+
+      .btn--ghost {
+        border-color: rgba(77, 20, 48, 0.12);
+        background: rgba(255, 248, 236, 0.78);
+        color: var(--ink-800);
+      }
+
+      .btn--ghost:hover {
+        border-color: rgba(185, 133, 39, 0.34);
+        background: var(--gold-100);
+      }
+
+      .btn--light {
+        background: var(--white);
+        color: var(--berry-800);
+        box-shadow: 0 16px 36px rgba(53, 16, 32, 0.2);
+      }
+
+      .btn--outline-light {
+        border-color: rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--white);
+      }
+
+      .btn--outline-light:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.06fr) minmax(340px, 0.94fr);
+        align-items: center;
+        gap: clamp(36px, 5vw, 72px);
+        min-height: calc(100svh - 92px);
+        padding-block: clamp(64px, 8vw, 108px) clamp(72px, 8vw, 112px);
+      }
+
+      .hero-bg {
+        position: absolute;
+        z-index: -1;
+        border-radius: 999px;
+        filter: blur(2px);
+        pointer-events: none;
+      }
+
+      .hero-bg--one {
+        top: 5%;
+        left: -9%;
+        width: 270px;
+        height: 270px;
+        background: rgba(217, 67, 115, 0.14);
+      }
+
+      .hero-bg--two {
+        right: -14%;
+        bottom: 10%;
+        width: 370px;
+        height: 370px;
+        background: rgba(136, 173, 101, 0.16);
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        width: fit-content;
+        margin-bottom: 18px;
+        border: 1px solid rgba(217, 67, 115, 0.15);
+        border-radius: 999px;
+        padding: 9px 13px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--berry-700);
+        font-size: 0.85rem;
+        font-weight: 900;
+        box-shadow: 0 14px 34px rgba(53, 16, 32, 0.08);
+      }
+
+      .hero h1 {
+        max-width: 760px;
+        margin: 0;
+        color: var(--berry-950);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3.8rem, 9vw, 7.8rem);
+        line-height: 0.88;
+        letter-spacing: -0.075em;
+      }
+
+      .hero-subtitle {
+        max-width: 720px;
+        margin: 26px 0 0;
+        color: var(--ink-800);
+        font-size: clamp(1.22rem, 2.2vw, 1.78rem);
+        font-weight: 850;
+        line-height: 1.25;
+        letter-spacing: -0.035em;
+      }
+
+      .hero-text {
+        max-width: 660px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.35vw, 1.14rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .hero-contact-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        margin-top: 26px;
+        color: var(--ink-700);
+        font-size: 0.95rem;
+        font-weight: 800;
+      }
+
+      .hero-contact-strip a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 200ms ease, transform 200ms ease;
+      }
+
+      .hero-contact-strip a:hover {
+        color: var(--berry-700);
+        transform: translateY(-1px);
+      }
+
+      .hero-showcase {
+        position: relative;
+        min-height: 560px;
+      }
+
+      .showcase-card--main {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        align-content: end;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.68);
+        border-radius: 42px;
+        padding: clamp(22px, 3vw, 34px);
+        background:
+          radial-gradient(circle at 44% 26%, rgba(255, 255, 255, 0.95), transparent 13%),
+          radial-gradient(circle at 42% 38%, rgba(217, 67, 115, 0.25), transparent 27%),
+          linear-gradient(145deg, #fff8ec 0%, #ffe7ef 48%, #edf6df 100%);
+        box-shadow: var(--shadow-strong);
+      }
+
+      .showcase-card--main::before {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border: 1px dashed rgba(140, 29, 73, 0.16);
+        border-radius: 34px;
+        pointer-events: none;
+      }
+
+      .showcase-card--main::after {
+        content: "";
+        position: absolute;
+        right: -90px;
+        bottom: -120px;
+        width: 270px;
+        height: 270px;
+        border-radius: 50%;
+        background: rgba(230, 193, 111, 0.32);
+      }
+
+      .cake-illustration {
+        position: absolute;
+        top: 16%;
+        left: 50%;
+        width: min(75%, 390px);
+        aspect-ratio: 1 / 0.88;
+        transform: translateX(-50%);
+      }
+
+      .cake-top,
+      .cake-layer,
+      .cake-base,
+      .cake-glow {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: block;
+      }
+
+      .cake-top {
+        top: 4%;
+        width: 52%;
+        height: 28%;
+        border-radius: 50% 50% 44% 44%;
+        background:
+          radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.92), transparent 18%),
+          linear-gradient(135deg, #ffd3df, #d94373 62%, #8c1d49);
+        box-shadow: 0 20px 44px rgba(140, 29, 73, 0.22);
+      }
+
+      .cake-top::before,
+      .cake-top::after {
+        content: "";
+        position: absolute;
+        top: -14%;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--gold-400);
+        box-shadow: 44px 8px 0 #fff4d8, 86px -2px 0 var(--pistachio-500);
+      }
+
+      .cake-top::before {
+        left: 18%;
+      }
+
+      .cake-top::after {
+        right: 28%;
+        transform: scale(0.72);
+      }
+
+      .cake-layer--one {
+        top: 29%;
+        width: 70%;
+        height: 30%;
+        border-radius: 30px 30px 26px 26px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.52), transparent 36%),
+          linear-gradient(135deg, #fffdf8, #ffe0e9 48%, #f6b2c7);
+        box-shadow: inset 0 -18px 0 rgba(140, 29, 73, 0.08), 0 22px 38px rgba(53, 16, 32, 0.12);
+      }
+
+      .cake-layer--one::after {
+        content: "";
+        position: absolute;
+        left: 9%;
+        right: 9%;
+        top: 24%;
+        height: 6px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, var(--berry-500), transparent);
+        opacity: 0.62;
+      }
+
+      .cake-layer--two {
+        top: 55%;
+        width: 86%;
+        height: 29%;
+        border-radius: 30px 30px 28px 28px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 34%),
+          linear-gradient(135deg, #fff0d5, #ffd7e4 56%, #d94373);
+        box-shadow: inset 0 -18px 0 rgba(77, 20, 48, 0.09), 0 24px 44px rgba(53, 16, 32, 0.16);
+      }
+
+      .cake-base {
+        bottom: 6%;
+        width: 95%;
+        height: 13%;
+        border-radius: 50%;
+        background: linear-gradient(90deg, rgba(53, 16, 32, 0.2), rgba(255, 255, 255, 0.8), rgba(53, 16, 32, 0.16));
+        filter: blur(1px);
+        opacity: 0.42;
+      }
+
+      .cake-glow {
+        z-index: -1;
+        border-radius: 50%;
+        filter: blur(8px);
+      }
+
+      .cake-glow--one {
+        top: 7%;
+        width: 250px;
+        height: 250px;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .cake-glow--two {
+        top: 18%;
+        width: 380px;
+        height: 380px;
+        background: rgba(217, 67, 115, 0.12);
+      }
+
+      .showcase-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 390px;
+        border: 1px solid rgba(255, 255, 255, 0.62);
+        border-radius: 24px;
+        padding: 18px;
+        background: rgba(255, 253, 248, 0.76);
+        box-shadow: 0 18px 34px rgba(53, 16, 32, 0.1);
+        backdrop-filter: blur(18px);
+      }
+
+      .showcase-copy span {
+        color: var(--berry-700);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .showcase-copy strong {
+        display: block;
+        margin-top: 7px;
+        color: var(--ink-950);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.25rem, 2vw, 1.65rem);
+        line-height: 1.14;
+        letter-spacing: -0.035em;
+      }
+
+      .floating-note {
+        position: absolute;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 999px;
+        padding: 11px 14px;
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--berry-800);
+        font-size: 0.87rem;
+        font-weight: 900;
+        box-shadow: 0 16px 36px rgba(53, 16, 32, 0.14);
+        backdrop-filter: blur(18px);
+        animation: float-soft 5s ease-in-out infinite;
+      }
+
+      .floating-note--top {
+        top: 42px;
+        right: -12px;
+      }
+
+      .floating-note--bottom {
+        left: -18px;
+        bottom: 82px;
+        animation-delay: -1.4s;
+      }
+
+      @keyframes float-soft {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-9px); }
+      }
+
+      .about-card {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(28px, 5vw, 66px);
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.74);
+        border-radius: var(--radius-xl);
+        padding: clamp(20px, 3.5vw, 42px);
+        background: rgba(255, 255, 255, 0.68);
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(18px);
+      }
+
+      .about-visual {
+        position: relative;
+        min-height: 430px;
+        overflow: hidden;
+        border-radius: 30px;
+        background:
+          radial-gradient(circle at 58% 35%, rgba(255, 255, 255, 0.8), transparent 18%),
+          radial-gradient(circle at 38% 36%, rgba(217, 67, 115, 0.26), transparent 28%),
+          linear-gradient(145deg, var(--rose-100), var(--gold-100) 52%, var(--pistachio-200));
+      }
+
+      .about-pattern {
+        position: absolute;
+        inset: 26px;
+        border-radius: 24px;
+        background:
+          radial-gradient(circle at 24% 24%, rgba(140, 29, 73, 0.13) 0 9px, transparent 10px),
+          radial-gradient(circle at 74% 36%, rgba(136, 173, 101, 0.22) 0 13px, transparent 14px),
+          radial-gradient(circle at 56% 78%, rgba(230, 193, 111, 0.32) 0 17px, transparent 18px),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.18));
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.54);
+      }
+
+      .about-pattern::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 50px;
+        width: 210px;
+        height: 130px;
+        border-radius: 52% 48% 28% 28%;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 45%),
+          linear-gradient(135deg, var(--berry-600), #ee8cab);
+        transform: translateX(-50%);
+        box-shadow: 0 22px 40px rgba(140, 29, 73, 0.18);
+      }
+
+      .about-pattern::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 34px;
+        width: 260px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(53, 16, 32, 0.16);
+        transform: translateX(-50%);
+        filter: blur(1px);
+      }
+
+      .about-medal {
+        position: absolute;
+        right: 22px;
+        bottom: 22px;
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        width: 128px;
+        height: 128px;
+        align-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--berry-800);
+        text-align: center;
+        box-shadow: 0 18px 36px rgba(53, 16, 32, 0.14);
+        backdrop-filter: blur(14px);
+      }
+
+      .about-medal span {
+        width: min-content;
+        font-size: 0.78rem;
+        font-weight: 950;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .about-copy {
+        max-width: 680px;
+      }
+
+      .about-highlights {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 26px;
+      }
+
+      .about-highlights span {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        border: 1px solid rgba(140, 29, 73, 0.1);
+        border-radius: 18px;
+        padding: 13px;
+        background: rgba(255, 248, 236, 0.78);
+        color: var(--ink-800);
+        font-size: 0.9rem;
+        font-weight: 820;
+        line-height: 1.28;
+      }
+
+      .about-highlights svg {
+        flex: 0 0 auto;
+        color: var(--pistachio-700);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .product-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.74);
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 16px 34px rgba(53, 16, 32, 0.08);
+        transition:
+          transform 260ms var(--ease),
+          box-shadow 260ms var(--ease),
+          border-color 260ms ease;
+      }
+
+      .product-card::after {
+        content: "";
+        position: absolute;
+        inset: auto 18px 0;
+        height: 3px;
+        border-radius: 999px 999px 0 0;
+        background: linear-gradient(90deg, transparent, rgba(217, 67, 115, 0.6), rgba(230, 193, 111, 0.66), transparent);
+        opacity: 0;
+        transition: opacity 260ms ease;
+      }
+
+      .product-card:hover {
+        border-color: rgba(217, 67, 115, 0.24);
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-card);
+      }
+
+      .product-card:hover::after {
+        opacity: 1;
+      }
+
+      .product-art {
+        position: relative;
+        height: 190px;
+        overflow: hidden;
+        background: linear-gradient(140deg, #fff4f7, #fff8ec);
+      }
+
+      .product-art::before {
+        content: "";
+        position: absolute;
+        inset: 16px;
+        border: 1px dashed rgba(77, 20, 48, 0.12);
+        border-radius: 22px;
+      }
+
+      .product-art--berry {
+        background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.72), transparent 22%), linear-gradient(135deg, #ffeaf0, #f6b8cb);
+      }
+
+      .product-art--gold {
+        background: radial-gradient(circle at 55% 30%, rgba(255, 255, 255, 0.82), transparent 24%), linear-gradient(135deg, #fff4d8, #e8c676);
+      }
+
+      .product-art--pistachio {
+        background: radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.85), transparent 24%), linear-gradient(135deg, #f1f8e7, #add08a);
+      }
+
+      .product-art--cream {
+        background: radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.8), transparent 24%), linear-gradient(135deg, #fff7e7, #ffd59a);
+      }
+
+      .art-plate,
+      .art-cake,
+      .art-frosting,
+      .art-spark,
+      .art-leaf {
+        position: absolute;
+        display: block;
+      }
+
+      .art-plate {
+        left: 50%;
+        bottom: 28px;
+        width: 150px;
+        height: 25px;
+        border-radius: 50%;
+        background: rgba(53, 16, 32, 0.15);
+        transform: translateX(-50%);
+        filter: blur(0.5px);
+      }
+
+      .art-cake {
+        left: 50%;
+        bottom: 43px;
+        width: 118px;
+        height: 74px;
+        border-radius: 28px 28px 22px 22px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 40%), linear-gradient(135deg, #fffdf8, var(--berry-500));
+        transform: translateX(-50%);
+        box-shadow: 0 18px 30px rgba(53, 16, 32, 0.12);
+      }
+
+      .product-art--gold .art-cake {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 40%), linear-gradient(135deg, #fffdf8, var(--gold-600));
+      }
+
+      .product-art--pistachio .art-cake {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.56), transparent 40%), linear-gradient(135deg, #fffdf8, var(--pistachio-500));
+      }
+
+      .product-art--cream .art-cake {
+        border-radius: 55px 55px 28px 28px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), transparent 44%), linear-gradient(135deg, #fffdf8, #c17b31);
+      }
+
+      .art-frosting {
+        left: 50%;
+        bottom: 104px;
+        width: 88px;
+        height: 34px;
+        border-radius: 50% 50% 44% 44%;
+        background: linear-gradient(135deg, #fff8ec, #ffd5e0);
+        transform: translateX(-50%);
+        box-shadow: 0 12px 20px rgba(77, 20, 48, 0.1);
+      }
+
+      .art-spark {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--gold-400);
+        box-shadow: 16px 20px 0 rgba(255, 255, 255, 0.8), -22px 12px 0 rgba(136, 173, 101, 0.6);
+      }
+
+      .art-spark--one { top: 36px; left: 34px; }
+      .art-spark--two { top: 42px; right: 48px; transform: scale(0.78); }
+
+      .art-leaf {
+        width: 30px;
+        height: 16px;
+        border-radius: 100% 0 100% 0;
+        background: rgba(77, 111, 72, 0.62);
+      }
+
+      .art-leaf--one { right: 62px; bottom: 64px; transform: rotate(-22deg); }
+      .art-leaf--two { left: 60px; bottom: 78px; transform: rotate(36deg) scale(0.82); }
+
+      .product-card__body {
+        position: relative;
+        padding: 22px;
+      }
+
+      .product-icon,
+      .differential-card__icon {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border-radius: 16px;
+        background: linear-gradient(135deg, var(--rose-100), var(--gold-100));
+        color: var(--berry-700);
+        box-shadow: 0 10px 24px rgba(140, 29, 73, 0.1);
+        font-size: 22px;
+      }
+
+      .product-card h3,
+      .differential-card h3,
+      .occasion-card h3,
+      .step-card h3,
+      .ifood-card h3 {
+        margin: 16px 0 8px;
+        color: var(--ink-950);
+        font-size: 1.12rem;
+        line-height: 1.16;
+        letter-spacing: -0.025em;
+      }
+
+      .product-card p,
+      .differential-card p,
+      .occasion-card p,
+      .step-card p,
+      .ifood-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .tag-list span {
+        border: 1px solid rgba(140, 29, 73, 0.11);
+        border-radius: 999px;
+        padding: 6px 9px;
+        background: rgba(255, 248, 236, 0.72);
+        color: var(--ink-700);
+        font-size: 0.75rem;
+        font-weight: 850;
+      }
+
+      .differentials {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 8% 20%, rgba(217, 67, 115, 0.12), transparent 27rem),
+          radial-gradient(circle at 90% 18%, rgba(230, 193, 111, 0.18), transparent 28rem),
+          linear-gradient(180deg, rgba(255, 248, 236, 0.48), rgba(255, 253, 248, 0.7));
+      }
+
+      .differential-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .differential-card {
+        border: 1px solid rgba(255, 255, 255, 0.74);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.68);
+        box-shadow: 0 16px 34px rgba(53, 16, 32, 0.07);
+        transition:
+          transform 240ms var(--ease),
+          box-shadow 240ms var(--ease),
+          background 240ms ease;
+      }
+
+      .differential-card:hover {
+        transform: translateY(-7px);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow-card);
+      }
+
+      .ifood-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: clamp(18px, 4vw, 36px);
+        overflow: hidden;
+        margin-top: 26px;
+        border-radius: var(--radius-xl);
+        padding: clamp(22px, 3vw, 34px);
+        background:
+          radial-gradient(circle at 86% 20%, rgba(255, 255, 255, 0.22), transparent 18rem),
+          linear-gradient(135deg, #8c122c, #d8233c 52%, #f35b69);
+        color: var(--white);
+        box-shadow: 0 24px 70px rgba(140, 18, 44, 0.24);
+      }
+
+      .ifood-card::before {
+        content: "iFood";
+        position: absolute;
+        right: clamp(16px, 4vw, 48px);
+        bottom: -28px;
+        color: rgba(255, 255, 255, 0.1);
+        font-size: clamp(4.5rem, 12vw, 9rem);
+        font-weight: 950;
+        letter-spacing: -0.08em;
+        line-height: 1;
+      }
+
+      .ifood-card__visual {
+        position: relative;
+        display: grid;
+        width: 118px;
+        height: 118px;
+        place-items: center;
+        border-radius: 32px;
+        background: rgba(255, 255, 255, 0.13);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      }
+
+      .ifood-bag {
+        display: grid;
+        width: 72px;
+        height: 72px;
+        place-items: center;
+        border-radius: 24px;
+        background: var(--white);
+        color: #d8233c;
+        box-shadow: 0 18px 34px rgba(53, 16, 32, 0.18);
+        font-size: 34px;
+      }
+
+      .ifood-dot {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.42);
+      }
+
+      .ifood-dot--one { top: 18px; right: 20px; width: 10px; height: 10px; }
+      .ifood-dot--two { bottom: 22px; left: 18px; width: 14px; height: 14px; }
+      .ifood-dot--three { right: 28px; bottom: 19px; width: 7px; height: 7px; }
+
+      .ifood-card__copy {
+        position: relative;
+        z-index: 1;
+      }
+
+      .ifood-card h3 {
+        margin-top: 0;
+        color: var(--white);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.55rem, 3vw, 2.4rem);
+      }
+
+      .ifood-card p {
+        max-width: 690px;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .ifood-card .btn {
+        position: relative;
+        z-index: 1;
+      }
+
+      .occasion-row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .occasion-card {
+        min-height: 210px;
+        border: 1px solid rgba(140, 29, 73, 0.1);
+        border-radius: 24px;
+        padding: 22px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 248, 236, 0.62));
+        box-shadow: 0 12px 26px rgba(53, 16, 32, 0.06);
+        transition:
+          transform 240ms var(--ease),
+          border-color 240ms ease,
+          box-shadow 240ms var(--ease);
+      }
+
+      .occasion-card > .icon {
+        color: var(--berry-600);
+        font-size: 24px;
+      }
+
+      .occasion-card:hover {
+        border-color: rgba(136, 173, 101, 0.32);
+        transform: translateY(-7px);
+        box-shadow: var(--shadow-card);
+      }
+
+      .ordering {
+        background:
+          linear-gradient(135deg, rgba(53, 16, 32, 0.96), rgba(77, 20, 48, 0.94)),
+          radial-gradient(circle at 16% 20%, rgba(217, 67, 115, 0.55), transparent 26rem);
+        color: var(--white);
+      }
+
+      .ordering-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        gap: clamp(34px, 6vw, 76px);
+        align-items: center;
+      }
+
+      .ordering-copy h2,
+      .ordering-copy p {
+        color: var(--white);
+      }
+
+      .ordering-copy p {
+        color: rgba(255, 255, 255, 0.78);
+        margin-bottom: 26px;
+      }
+
+      .steps {
+        display: grid;
+        gap: 14px;
+      }
+
+      .step-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+        transition:
+          transform 240ms var(--ease),
+          background 240ms ease,
+          border-color 240ms ease;
+      }
+
+      .step-card:hover {
+        border-color: rgba(230, 193, 111, 0.34);
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(6px);
+      }
+
+      .step-number {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        place-items: center;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--gold-400), var(--rose-200));
+        color: var(--berry-950);
+        font-weight: 950;
+        box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+      }
+
+      .step-card h3 {
+        margin-top: 2px;
+        color: var(--white);
+      }
+
+      .step-card p {
+        color: rgba(255, 255, 255, 0.74);
+      }
+
+      .location-card {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+        gap: clamp(24px, 4vw, 46px);
+        align-items: stretch;
+        border: 1px solid rgba(255, 255, 255, 0.76);
+        border-radius: var(--radius-xl);
+        padding: clamp(20px, 3.3vw, 38px);
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(18px);
+      }
+
+      .location-info address {
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+        color: var(--ink-800);
+        font-style: normal;
+        font-weight: 820;
+        line-height: 1.45;
+      }
+
+      .location-info address svg {
+        flex: 0 0 auto;
+        margin-top: 2px;
+        color: var(--berry-600);
+      }
+
+      .location-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .map-preview {
+        position: relative;
+        min-height: 390px;
+        overflow: hidden;
+        border: 1px solid rgba(140, 29, 73, 0.1);
+        border-radius: 30px;
+        background:
+          radial-gradient(circle at 54% 46%, rgba(217, 67, 115, 0.24), transparent 12rem),
+          linear-gradient(135deg, #fff8ec, #edf6df);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        transition:
+          transform 260ms var(--ease),
+          box-shadow 260ms var(--ease);
+      }
+
+      .map-preview:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 42px rgba(53, 16, 32, 0.13);
+      }
+
+      .map-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(77, 20, 48, 0.08) 2px, transparent 2px),
+          linear-gradient(90deg, rgba(77, 20, 48, 0.08) 2px, transparent 2px);
+        background-size: 58px 58px;
+        transform: rotate(-8deg) scale(1.2);
+        opacity: 0.78;
+      }
+
+      .map-route {
+        position: absolute;
+        display: block;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 0 0 1px rgba(77, 20, 48, 0.08);
+      }
+
+      .map-route--one {
+        left: -10%;
+        top: 45%;
+        width: 124%;
+        height: 34px;
+        transform: rotate(18deg);
+      }
+
+      .map-route--two {
+        left: 42%;
+        top: -10%;
+        width: 32px;
+        height: 128%;
+        transform: rotate(-22deg);
+      }
+
+      .map-pin {
+        position: absolute;
+        left: 50%;
+        top: 45%;
+        display: grid;
+        width: 72px;
+        height: 72px;
+        place-items: center;
+        border-radius: 50% 50% 50% 12px;
+        background: linear-gradient(135deg, var(--berry-800), var(--berry-500));
+        color: var(--white);
+        box-shadow: 0 18px 34px rgba(140, 29, 73, 0.26);
+        transform: translate(-50%, -50%) rotate(-45deg);
+        font-size: 28px;
+      }
+
+      .map-pin svg {
+        transform: rotate(45deg);
+      }
+
+      .map-label {
+        position: absolute;
+        left: 50%;
+        top: calc(45% + 58px);
+        display: grid;
+        min-width: min(310px, calc(100% - 44px));
+        gap: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        border-radius: 18px;
+        padding: 13px 15px;
+        background: rgba(255, 255, 255, 0.86);
+        text-align: center;
+        box-shadow: 0 16px 34px rgba(53, 16, 32, 0.12);
+        transform: translateX(-50%);
+        backdrop-filter: blur(16px);
+      }
+
+      .map-label strong {
+        color: var(--berry-950);
+        line-height: 1.2;
+      }
+
+      .map-label small {
+        color: var(--muted);
+        font-weight: 760;
+      }
+
+      .map-open {
+        position: absolute;
+        right: 18px;
+        bottom: 18px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 999px;
+        padding: 10px 13px;
+        background: var(--berry-950);
+        color: var(--white);
+        font-size: 0.86rem;
+        font-weight: 900;
+      }
+
+      .final-cta {
+        padding-top: 0;
+      }
+
+      .final-cta__inner {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border-radius: clamp(30px, 5vw, 48px);
+        padding: clamp(34px, 7vw, 74px);
+        background:
+          radial-gradient(circle at 14% 16%, rgba(255, 255, 255, 0.2), transparent 20rem),
+          radial-gradient(circle at 88% 86%, rgba(230, 193, 111, 0.32), transparent 22rem),
+          linear-gradient(135deg, var(--berry-950), var(--berry-700) 62%, #c03a66);
+        color: var(--white);
+        box-shadow: 0 28px 86px rgba(77, 20, 48, 0.26);
+      }
+
+      .final-cta__inner::before {
+        content: "";
+        position: absolute;
+        right: -70px;
+        top: -70px;
+        z-index: -1;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        border: 46px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .final-cta h2 {
+        max-width: 820px;
+        color: var(--white);
+      }
+
+      .final-cta p {
+        max-width: 730px;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .final-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .footer {
+        padding: 36px 0 46px;
+        color: var(--muted);
+      }
+
+      .footer-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        border-top: 1px solid rgba(77, 20, 48, 0.1);
+        padding-top: 30px;
+      }
+
+      .brand--footer .brand-mark {
+        width: 44px;
+        height: 44px;
+        font-size: 1.35rem;
+      }
+
+      .footer p {
+        max-width: 430px;
+        margin: 12px 0 0;
+        font-size: 0.95rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid rgba(140, 29, 73, 0.1);
+        border-radius: 999px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.54);
+        color: var(--ink-700);
+        font-size: 0.86rem;
+        font-weight: 860;
+        transition:
+          color 200ms ease,
+          transform 200ms ease,
+          background 200ms ease;
+      }
+
+      .footer-links a:hover {
+        background: var(--white);
+        color: var(--berry-700);
+        transform: translateY(-2px);
+      }
+
+      .floating-whatsapp {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 60;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 58px;
+        border-radius: 999px;
+        padding: 0 18px;
+        background: linear-gradient(135deg, #118c55, #20c36a);
+        color: var(--white);
+        font-weight: 950;
+        box-shadow: 0 18px 44px rgba(17, 140, 85, 0.34);
+        transition:
+          transform 220ms var(--ease),
+          box-shadow 220ms var(--ease);
+      }
+
+      .floating-whatsapp::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        z-index: -1;
+        border-radius: inherit;
+        border: 1px solid rgba(32, 195, 106, 0.38);
+        animation: pulse-ring 2.4s infinite;
+      }
+
+      .floating-whatsapp:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 24px 56px rgba(17, 140, 85, 0.4);
+      }
+
+      @keyframes pulse-ring {
+        0% { opacity: 0.8; transform: scale(0.96); }
+        70%, 100% { opacity: 0; transform: scale(1.16); }
+      }
+
+      @media (max-width: 1080px) {
+        .product-grid,
+        .differential-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .occasion-row {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 960px) {
+        :root { --header-height: 70px; }
+
+        .site-header {
+          top: 10px;
+          width: min(var(--container), calc(100% - 20px));
+          margin-top: 10px;
+          padding: 9px 10px 9px 12px;
+        }
+
+        .menu-toggle { display: grid; }
+
+        .nav {
+          position: fixed;
+          top: calc(var(--header-height) + 22px);
+          left: 10px;
+          right: 10px;
+          display: grid;
+          gap: 8px;
+          border: 1px solid rgba(255, 255, 255, 0.76);
+          border-radius: 28px;
+          padding: 14px;
+          background: rgba(255, 253, 248, 0.96);
+          box-shadow: 0 22px 70px rgba(53, 16, 32, 0.18);
+          opacity: 0;
+          pointer-events: none;
+          transform: translateY(-12px) scale(0.98);
+          transform-origin: top;
+          transition:
+            opacity 220ms ease,
+            transform 220ms var(--ease);
+          backdrop-filter: blur(20px);
+        }
+
+        .nav--open {
+          opacity: 1;
+          pointer-events: auto;
+          transform: translateY(0) scale(1);
+        }
+
+        .nav > a:not(.btn) {
+          padding: 13px 14px;
+          text-align: center;
+        }
+
+        .nav-cta {
+          margin-left: 0;
+          width: 100%;
+        }
+
+        .hero,
+        .about-card,
+        .ordering-layout,
+        .location-card {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: auto;
+          padding-top: clamp(54px, 8vw, 82px);
+        }
+
+        .hero-showcase {
+          min-height: 520px;
+          max-width: 620px;
+          width: 100%;
+          margin-inline: auto;
+        }
+
+        .about-visual { min-height: 360px; }
+        .about-highlights { grid-template-columns: 1fr; }
+        .ifood-card { grid-template-columns: 1fr; }
+        .ifood-card__visual { width: 100px; height: 100px; }
+        .location-card { gap: 22px; }
+        .map-preview { min-height: 340px; }
+
+        .footer-content {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .footer-links { justify-content: flex-start; }
+      }
+
+      @media (max-width: 700px) {
+        .section-shell { width: min(100% - 28px, var(--container)); }
+        .section-padding { padding-block: 66px; }
+        .brand-copy small { display: none; }
+
+        .hero h1 { font-size: clamp(3.35rem, 18vw, 5.2rem); }
+
+        .hero-actions,
+        .location-actions,
+        .final-actions {
+          display: grid;
+          grid-template-columns: 1fr;
+          width: 100%;
+        }
+
+        .hero-actions .btn,
+        .location-actions .btn,
+        .final-actions .btn {
+          width: 100%;
+        }
+
+        .hero-contact-strip {
+          display: grid;
+          gap: 10px;
+        }
+
+        .hero-showcase { min-height: 440px; }
+
+        .floating-note {
+          max-width: calc(100% - 28px);
+          font-size: 0.78rem;
+        }
+
+        .floating-note--top { top: 28px; right: 10px; }
+        .floating-note--bottom { left: 10px; bottom: 62px; }
+        .showcase-card--main { border-radius: 34px; }
+        .cake-illustration { width: min(82%, 330px); top: 18%; }
+
+        .product-grid,
+        .differential-grid,
+        .occasion-row {
+          grid-template-columns: 1fr;
+        }
+
+        .occasion-card { min-height: auto; }
+        .step-card { grid-template-columns: 1fr; }
+        .step-card:hover { transform: translateY(-4px); }
+
+        .location-card,
+        .about-card {
+          padding: 16px;
+          border-radius: 28px;
+        }
+
+        .map-preview { min-height: 310px; }
+        .final-cta__inner { border-radius: 30px; }
+      }
+
+      @media (max-width: 460px) {
+        .site-header { border-radius: 28px; }
+
+        .brand-mark {
+          width: 44px;
+          height: 44px;
+          font-size: 1.35rem;
+        }
+
+        .brand-copy strong {
+          max-width: 170px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .btn {
+          min-height: 47px;
+          padding: 12px 14px;
+          font-size: 0.88rem;
+        }
+
+        .hero-badge { font-size: 0.78rem; }
+        .hero h1 { letter-spacing: -0.08em; }
+        .hero-subtitle { font-size: 1.14rem; }
+
+        .section-heading h2,
+        .about-copy h2,
+        .ordering-copy h2,
+        .location-info h2,
+        .final-cta h2 {
+          font-size: clamp(1.86rem, 11vw, 2.55rem);
+        }
+
+        .product-art { height: 175px; }
+        .about-visual { min-height: 300px; }
+
+        .about-medal {
+          width: 108px;
+          height: 108px;
+        }
+
+        .ifood-card { border-radius: 28px; }
+
+        .ifood-card::before {
+          right: 10px;
+          bottom: -12px;
+          font-size: 4.2rem;
+        }
+
+        .floating-whatsapp {
+          right: 14px;
+          bottom: 14px;
+          min-height: 54px;
+          padding: 0 15px;
+        }
+
+        .floating-whatsapp span { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+        [data-reveal] {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19 13l.9 2.6L22 17l-2.1 1.4L19 21l-.9-2.6L16 17l2.1-1.4L19 13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.8 8.8 0 0 1-3.8-.9L3 20l1.4-4.5A8.3 8.3 0 0 1 3 11.5a8.5 8.5 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.35" cy="6.65" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-12a7 7 0 0 0-14 0c0 6.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-cake" viewBox="0 0 24 24"><path d="M20 21H4v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 16c2 1.2 4 .2 5-1 1.5 1.5 4.5 1.5 6 0 1 1.2 3 2.2 5 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 11V7M12 11V7M16 11V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7l1-2 1 2M12 7l1-2 1 2M16 7l1-2 1 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8-6.1-3.2L5.9 21l1.2-6.8-5-4.9 6.9-1L12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-wheat" viewBox="0 0 24 24"><path d="M12 22V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 6c3 0 5 2 5 5-3 0-5-2-5-5zM17 6c-3 0-5 2-5 5 3 0 5-2 5-5zM7 12c3 0 5 2 5 5-3 0-5-2-5-5zM17 12c-3 0-5 2-5 5 3 0 5-2 5-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-chef" viewBox="0 0 24 24"><path d="M6 13.9a4 4 0 0 1 1.1-7.8A5 5 0 0 1 16.9 6 4 4 0 0 1 18 13.9V21H6v-7.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.2l2.5 2.5L16.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-gift" viewBox="0 0 24 24"><path d="M3 9h18v12H3V9zM12 9v12M3 14h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 9A2.5 2.5 0 1 1 12 7c0 2-4.5 2-4.5 2zM16.5 9A2.5 2.5 0 1 0 12 7c0 2 4.5 2 4.5 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-coffee" viewBox="0 0 24 24"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M6 2v2M10 2v2M14 2v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-store" viewBox="0 0 24 24"><path d="M4 10h16l-1-5H5l-1 5zM6 10v10h12V10M9 20v-5h6v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 10c0 1.2 1 2 2 2s2-.8 2-2c0 1.2 1 2 2 2s2-.8 2-2c0 1.2 1 2 2 2s2-.8 2-2c0 1.2 1 2 2 2s2-.8 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24"><path d="M22 2L11 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 2l-7 20-4-9-9-4 20-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14L21 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Ir para o início">
+        <span class="brand-mark">Z</span>
+        <span class="brand-copy">
+          <strong>Zana Bolos e Cia</strong>
+          <small>Confeitaria artesanal</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#encomendar">Encomendas</a>
+        <a href="#localizacao">Localização</a>
+        <a class="btn btn--primary nav-cta" href="https://wa.me/5519998144975" target="_blank" rel="noreferrer">
+          <svg class="icon"><use href="#icon-message"></use></svg>
+          <span>WhatsApp</span>
+        </a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+        <svg class="icon icon-menu" style="font-size:24px"><use href="#icon-menu"></use></svg>
+        <svg class="icon icon-x" style="font-size:24px"><use href="#icon-x"></use></svg>
+      </button>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero section-shell">
+        <div class="hero-bg hero-bg--one"></div>
+        <div class="hero-bg hero-bg--two"></div>
+
+        <div class="hero-content" data-reveal>
+          <span class="hero-badge">
+            <svg class="icon"><use href="#icon-sparkles"></use></svg>
+            Feito com carinho em Indaiatuba
+          </span>
+          <h1>Zana Bolos e Cia</h1>
+          <p class="hero-subtitle">Bolos caseiros, tortas e pães artesanais feitos com carinho em Indaiatuba.</p>
+          <p class="hero-text">
+            Sabores irresistíveis, ingredientes de primeira linha e atendimento ágil para deixar cada ocasião mais especial.
+          </p>
+
+          <div class="hero-actions" aria-label="Ações principais">
+            <a class="btn btn--primary" href="https://wa.me/5519998144975" target="_blank" rel="noreferrer">
+              <svg class="icon"><use href="#icon-message"></use></svg>
+              <span>Fazer encomenda pelo WhatsApp</span>
+            </a>
+            <a class="btn btn--secondary" href="https://www.instagram.com/zana.bolosecia/" target="_blank" rel="noreferrer">
+              <svg class="icon"><use href="#icon-instagram"></use></svg>
+              <span>Ver Instagram</span>
+            </a>
+            <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Rua%20Roza%20Amstalden%20Cantelli%2C%20380%20-%20Jardim%20Colonial%2C%20Indaiatuba%20-%20SP%2C%2013348-665%2C%20Brasil" target="_blank" rel="noreferrer">
+              <svg class="icon"><use href="#icon-map-pin"></use></svg>
+              <span>Como chegar</span>
+            </a>
+          </div>
+
+          <div class="hero-contact-strip" aria-label="Contatos rápidos">
+            <a href="tel:+5519998144975"><svg class="icon"><use href="#icon-phone"></use></svg> 19 99814-4975</a>
+            <a href="mailto:Znaboloscia@gmail.com"><svg class="icon"><use href="#icon-mail"></use></svg> Znaboloscia@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase" data-reveal>
+          <div class="showcase-card showcase-card--main">
+            <div class="cake-illustration" aria-hidden="true">
+              <span class="cake-top"></span>
+              <span class="cake-layer cake-layer--one"></span>
+              <span class="cake-layer cake-layer--two"></span>
+              <span class="cake-base"></span>
+              <span class="cake-glow cake-glow--one"></span>
+              <span class="cake-glow cake-glow--two"></span>
+            </div>
+            <div class="showcase-copy">
+              <span>Artesanal • Fresquinho • Caprichado</span>
+              <strong>Produções para momentos que merecem sabor especial.</strong>
+            </div>
+          </div>
+
+          <div class="floating-note floating-note--top">
+            <svg class="icon"><use href="#icon-star"></use></svg>
+            Ingredientes selecionados
+          </div>
+          <div class="floating-note floating-note--bottom">
+            <svg class="icon"><use href="#icon-clock"></use></svg>
+            Prazos combinados
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre" class="about section-shell section-padding">
+        <div class="about-card" data-reveal>
+          <div class="about-visual" aria-hidden="true">
+            <div class="about-pattern"></div>
+            <div class="about-medal">
+              <svg class="icon" style="font-size:22px"><use href="#icon-heart"></use></svg>
+              <span>feito com cuidado</span>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <span class="eyebrow">Sobre a Zana Bolos e Cia</span>
+            <h2>Confeitaria artesanal em Indaiatuba com sabor de carinho e apresentação profissional.</h2>
+            <p>
+              A Zana Bolos e Cia fabrica bolos caseiros, tortas e pães caseiros com ingredientes de primeira linha,
+              priorizando atendimento ágil, eficiente e comprometido com os prazos combinados.
+            </p>
+            <p>
+              Das opções clássicas aos bolos mais elaborados, cada produção é pensada para encantar em sabor, textura e
+              visual — seja para um café da tarde, uma comemoração ou uma encomenda especial.
+            </p>
+            <div class="about-highlights">
+              <span><svg class="icon"><use href="#icon-check"></use></svg> Bolos com capricho artesanal</span>
+              <span><svg class="icon"><use href="#icon-check"></use></svg> Pães de textura e sabor marcantes</span>
+              <span><svg class="icon"><use href="#icon-check"></use></svg> Consulte valores especiais</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="produtos" class="products section-shell section-padding">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Produtos</span>
+          <h2>Um cardápio artesanal para adoçar a rotina e valorizar ocasiões especiais.</h2>
+          <p>
+            Categorias pensadas para apresentar a variedade da confeitaria sem inventar preços ou promessas: cada pedido pode ser consultado diretamente pelo WhatsApp.
+          </p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-reveal style="--delay:0ms">
+            <div class="product-art product-art--berry" aria-label="Ilustração decorativa: bolos caseiros">
+              <span class="art-plate"></span><span class="art-cake"></span><span class="art-frosting"></span><span class="art-spark art-spark--one"></span><span class="art-spark art-spark--two"></span><span class="art-leaf art-leaf--one"></span><span class="art-leaf art-leaf--two"></span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-icon"><svg class="icon"><use href="#icon-cake"></use></svg></div>
+              <h3>Bolos caseiros</h3>
+              <p>Receitas com sabor afetivo, massa macia e aquele aroma que combina com café passado na hora.</p>
+              <div class="tag-list"><span>Tradicionais</span><span>Fresquinhos</span><span>Para o dia a dia</span></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-reveal style="--delay:80ms">
+            <div class="product-art product-art--gold" aria-label="Ilustração decorativa: bolos gourmet">
+              <span class="art-plate"></span><span class="art-cake"></span><span class="art-frosting"></span><span class="art-spark art-spark--one"></span><span class="art-spark art-spark--two"></span><span class="art-leaf art-leaf--one"></span><span class="art-leaf art-leaf--two"></span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-icon"><svg class="icon"><use href="#icon-star"></use></svg></div>
+              <h3>Bolos gourmet</h3>
+              <p>Opções mais elaboradas para ocasiões especiais, com acabamento caprichado e presença à mesa.</p>
+              <div class="tag-list"><span>Especiais</span><span>Elegantes</span><span>Sob encomenda</span></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-reveal style="--delay:160ms">
+            <div class="product-art product-art--pistachio" aria-label="Ilustração decorativa: tortas artesanais">
+              <span class="art-plate"></span><span class="art-cake"></span><span class="art-frosting"></span><span class="art-spark art-spark--one"></span><span class="art-spark art-spark--two"></span><span class="art-leaf art-leaf--one"></span><span class="art-leaf art-leaf--two"></span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-icon"><svg class="icon"><use href="#icon-sparkles"></use></svg></div>
+              <h3>Tortas artesanais</h3>
+              <p>Combinações equilibradas, textura cremosa e visual delicado para encantar no primeiro corte.</p>
+              <div class="tag-list"><span>Cremosas</span><span>Delicadas</span><span>Irresistíveis</span></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-reveal style="--delay:240ms">
+            <div class="product-art product-art--cream" aria-label="Ilustração decorativa: pães caseiros">
+              <span class="art-plate"></span><span class="art-cake"></span><span class="art-frosting"></span><span class="art-spark art-spark--one"></span><span class="art-spark art-spark--two"></span><span class="art-leaf art-leaf--one"></span><span class="art-leaf art-leaf--two"></span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-icon"><svg class="icon"><use href="#icon-wheat"></use></svg></div>
+              <h3>Pães caseiros</h3>
+              <p>Pães artesanais com textura aconchegante, casquinha bonita e sabor de produção feita com cuidado.</p>
+              <div class="tag-list"><span>Artesanais</span><span>Aromáticos</span><span>Sucesso garantido</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="diferenciais" class="differentials section-padding">
+        <div class="section-shell">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Diferenciais</span>
+            <h2>Detalhes que fazem a diferença antes, durante e depois da encomenda.</h2>
+            <p>
+              A experiência precisa ser tão boa quanto o sabor: por isso, a comunicação, o cuidado e a organização aparecem em cada etapa.
+            </p>
+          </div>
+
+          <div class="differential-grid">
+            <article class="differential-card" data-reveal style="--delay:0ms">
+              <div class="differential-card__icon"><svg class="icon"><use href="#icon-check"></use></svg></div>
+              <h3>Ingredientes de primeira linha</h3>
+              <p>Escolhas cuidadosas para entregar sabor, textura e acabamento com padrão profissional.</p>
+            </article>
+            <article class="differential-card" data-reveal style="--delay:70ms">
+              <div class="differential-card__icon"><svg class="icon"><use href="#icon-chef"></use></svg></div>
+              <h3>Produção artesanal</h3>
+              <p>Cada pedido recebe atenção aos detalhes, respeitando o jeito caseiro e a apresentação premium.</p>
+            </article>
+            <article class="differential-card" data-reveal style="--delay:140ms">
+              <div class="differential-card__icon"><svg class="icon"><use href="#icon-message"></use></svg></div>
+              <h3>Atendimento ágil</h3>
+              <p>Comunicação direta pelo WhatsApp para orientar escolhas, combinar detalhes e facilitar a encomenda.</p>
+            </article>
+            <article class="differential-card" data-reveal style="--delay:210ms">
+              <div class="differential-card__icon"><svg class="icon"><use href="#icon-clock"></use></svg></div>
+              <h3>Compromisso com prazos</h3>
+              <p>Organização para que bolos, tortas e pães estejam prontos no momento combinado.</p>
+            </article>
+          </div>
+
+          <div class="ifood-card" data-reveal>
+            <div class="ifood-card__visual" aria-hidden="true">
+              <span class="ifood-bag"><svg class="icon"><use href="#icon-bag"></use></svg></span>
+              <span class="ifood-dot ifood-dot--one"></span>
+              <span class="ifood-dot ifood-dot--two"></span>
+              <span class="ifood-dot ifood-dot--three"></span>
+            </div>
+            <div class="ifood-card__copy">
+              <span class="eyebrow eyebrow--light">Também no iFood</span>
+              <h3>Mais uma forma prática de encontrar a Zana Bolos e Cia.</h3>
+              <p>
+                A confeitaria também está disponível no iFood. Para encomendas especiais, sabores, prazos e valores, o atendimento direto pelo WhatsApp continua sendo o melhor caminho.
+              </p>
+            </div>
+            <a class="btn btn--light" href="https://wa.me/5519998144975" target="_blank" rel="noreferrer">
+              <svg class="icon"><use href="#icon-message"></use></svg>
+              <span>Consultar pelo WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="ocasioes" class="occasions section-shell section-padding">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Ocasiões</span>
+          <h2>Para quando a mesa precisa de afeto, beleza e sabor artesanal.</h2>
+          <p>Da rotina aos momentos especiais, a Zana Bolos e Cia ajuda a transformar encontros em lembranças doces.</p>
+        </div>
+
+        <div class="occasion-row">
+          <article class="occasion-card" data-reveal style="--delay:0ms">
+            <svg class="icon"><use href="#icon-gift"></use></svg>
+            <h3>Aniversários</h3>
+            <p>Bolos e tortas para deixar a comemoração mais doce.</p>
+          </article>
+          <article class="occasion-card" data-reveal style="--delay:60ms">
+            <svg class="icon"><use href="#icon-coffee"></use></svg>
+            <h3>Cafés da tarde</h3>
+            <p>Bolos caseiros e pães que transformam pausas simples em momentos especiais.</p>
+          </article>
+          <article class="occasion-card" data-reveal style="--delay:120ms">
+            <svg class="icon"><use href="#icon-store"></use></svg>
+            <h3>Eventos</h3>
+            <p>Opções artesanais para encontros, reuniões e celebrações em Indaiatuba.</p>
+          </article>
+          <article class="occasion-card" data-reveal style="--delay:180ms">
+            <svg class="icon"><use href="#icon-heart"></use></svg>
+            <h3>Presentes</h3>
+            <p>Uma escolha carinhosa para surpreender com sabor e cuidado.</p>
+          </article>
+          <article class="occasion-card" data-reveal style="--delay:240ms">
+            <svg class="icon"><use href="#icon-sparkles"></use></svg>
+            <h3>Encomendas especiais</h3>
+            <p>Consulte possibilidades para pedidos personalizados e valores especiais.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="encomendar" class="ordering section-padding">
+        <div class="section-shell ordering-layout">
+          <div class="ordering-copy" data-reveal>
+            <span class="eyebrow eyebrow--light">Como encomendar</span>
+            <h2>Um processo simples, claro e pensado para agilizar seu pedido.</h2>
+            <p>
+              O contato pelo WhatsApp facilita a conversa, ajuda a alinhar sabores e permite consultar possibilidades para bolos, tortas, pães e encomendas especiais.
+            </p>
+            <a class="btn btn--light" href="https://wa.me/5519998144975" target="_blank" rel="noreferrer">
+              <svg class="icon"><use href="#icon-send"></use></svg>
+              <span>Iniciar encomenda agora</span>
+            </a>
+          </div>
+
+          <div class="steps" aria-label="Etapas para encomendar">
+            <article class="step-card" data-reveal style="--delay:0ms">
+              <span class="step-number">01</span>
+              <div><h3>Chame no WhatsApp</h3><p>Envie sua ideia, data desejada e quantidade aproximada para receber orientação com agilidade.</p></div>
+            </article>
+            <article class="step-card" data-reveal style="--delay:80ms">
+              <span class="step-number">02</span>
+              <div><h3>Escolha o produto ideal</h3><p>Bolo caseiro, opção gourmet, torta ou pão artesanal: a Zana ajuda a encontrar a melhor sugestão.</p></div>
+            </article>
+            <article class="step-card" data-reveal style="--delay:160ms">
+              <span class="step-number">03</span>
+              <div><h3>Combine os detalhes</h3><p>Defina sabor, apresentação, prazo e forma de recebimento diretamente no atendimento.</p></div>
+            </article>
+            <article class="step-card" data-reveal style="--delay:240ms">
+              <span class="step-number">04</span>
+              <div><h3>Aproveite com carinho</h3><p>Receba uma produção artesanal feita para deixar sua ocasião mais especial.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="localizacao" class="location section-shell section-padding">
+        <div class="location-card" data-reveal>
+          <div class="location-info">
+            <span class="eyebrow">Localização</span>
+            <h2>Atendimento em Indaiatuba, no Jardim Colonial.</h2>
+            <p>Use o atalho para abrir a localização no Google Maps e chegar com mais facilidade até a Zana Bolos e Cia.</p>
+            <address>
+              <svg class="icon" style="font-size:19px"><use href="#icon-map-pin"></use></svg>
+              <span>Rua Roza Amstalden Cantelli, 380 - Jardim Colonial, Indaiatuba - SP, 13348-665, Brasil</span>
+            </address>
+            <div class="location-actions">
+              <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Rua%20Roza%20Amstalden%20Cantelli%2C%20380%20-%20Jardim%20Colonial%2C%20Indaiatuba%20-%20SP%2C%2013348-665%2C%20Brasil" target="_blank" rel="noreferrer">
+                <svg class="icon"><use href="#icon-map-pin"></use></svg>
+                <span>Abrir no Google Maps</span>
+              </a>
+              <a class="btn btn--secondary" href="mailto:Znaboloscia@gmail.com">
+                <svg class="icon"><use href="#icon-mail"></use></svg>
+                <span>Enviar e-mail</span>
+              </a>
+            </div>
+          </div>
+
+          <a class="map-preview" href="https://www.google.com/maps/search/?api=1&query=Rua%20Roza%20Amstalden%20Cantelli%2C%20380%20-%20Jardim%20Colonial%2C%20Indaiatuba%20-%20SP%2C%2013348-665%2C%20Brasil" target="_blank" rel="noreferrer" aria-label="Abrir localização no Google Maps">
+            <span class="map-grid"></span>
+            <span class="map-route map-route--one"></span>
+            <span class="map-route map-route--two"></span>
+            <span class="map-pin"><svg class="icon"><use href="#icon-map-pin"></use></svg></span>
+            <span class="map-label"><strong>Zana Bolos e Cia</strong><small>Jardim Colonial • Indaiatuba</small></span>
+            <span class="map-open">Como chegar <svg class="icon" style="font-size:15px"><use href="#icon-external"></use></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="final-cta section-shell section-padding" data-reveal>
+        <div class="final-cta__inner">
+          <span class="eyebrow eyebrow--light">Pronto para encomendar?</span>
+          <h2>Fale com a Zana Bolos e Cia e deixe sua próxima ocasião mais especial.</h2>
+          <p>
+            Consulte sabores, possibilidades e valores especiais pelo WhatsApp. Atendimento direto para combinar tudo com carinho e agilidade.
+          </p>
+          <div class="final-actions">
+            <a class="btn btn--light" href="https://wa.me/5519998144975" target="_blank" rel="noreferrer">
+              <svg class="icon"><use href="#icon-message"></use></svg>
+              <span>Fazer encomenda pelo WhatsApp</span>
+            </a>
+            <a class="btn btn--outline-light" href="https://www.instagram.com/zana.bolosecia/" target="_blank" rel="noreferrer">
+              <svg class="icon"><use href="#icon-instagram"></use></svg>
+              <span>Acompanhar no Instagram</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="section-shell footer-content">
+        <div>
+          <a class="brand brand--footer" href="#inicio" aria-label="Zana Bolos e Cia">
+            <span class="brand-mark">Z</span>
+            <span class="brand-copy">
+              <strong>Zana Bolos e Cia</strong>
+              <small>Bolos, tortas e pães artesanais</small>
+            </span>
+          </a>
+          <p>Confeitaria artesanal em Indaiatuba com foco em sabor, carinho e atendimento ágil.</p>
+        </div>
+
+        <div class="footer-links" aria-label="Links de contato">
+          <a href="https://wa.me/5519998144975" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-message"></use></svg> WhatsApp</a>
+          <a href="https://www.instagram.com/zana.bolosecia/" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-instagram"></use></svg> Instagram</a>
+          <a href="mailto:Znaboloscia@gmail.com"><svg class="icon"><use href="#icon-mail"></use></svg> E-mail</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Rua%20Roza%20Amstalden%20Cantelli%2C%20380%20-%20Jardim%20Colonial%2C%20Indaiatuba%20-%20SP%2C%2013348-665%2C%20Brasil" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-map-pin"></use></svg> Localização</a>
+        </div>
+      </div>
+    </footer>
+
+    <a class="floating-whatsapp" href="https://wa.me/5519998144975" target="_blank" rel="noreferrer" aria-label="Fazer encomenda pelo WhatsApp">
+      <svg class="icon" style="font-size:25px"><use href="#icon-message"></use></svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <script>
+      (function () {
+        var menuToggle = document.getElementById('menu-toggle');
+        var nav = document.getElementById('main-nav');
+        var navLinks = nav ? nav.querySelectorAll('a') : [];
+
+        function setMenu(open) {
+          if (!menuToggle || !nav) return;
+          nav.classList.toggle('nav--open', open);
+          menuToggle.classList.toggle('is-open', open);
+          menuToggle.setAttribute('aria-expanded', String(open));
+          menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+          document.body.classList.toggle('menu-open', open);
+        }
+
+        if (menuToggle) {
+          menuToggle.addEventListener('click', function () {
+            setMenu(!nav.classList.contains('nav--open'));
+          });
+        }
+
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenu(false);
+          });
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') setMenu(false);
+        });
+
+        var revealElements = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+
+        if (!('IntersectionObserver' in window)) {
+          revealElements.forEach(function (element) {
+            element.classList.add('is-visible');
+          });
+          return;
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
+        );
+
+        revealElements.forEach(function (element) {
+          observer.observe(element);
+        });
+      })();
+    </script>
+  </body>
+</html>
